@@ -1,0 +1,26 @@
+<img class="wave" src="../../assets/images/wave.png" />
+<div class="img"></div>
+<form class="content">
+  <div class="header">
+    <h2>FORMULÁRIO DINAMICO</h2>
+  </div>
+  <div class="body">
+    <div class="row g-3 l-f-area" *ngFor="let item of data">
+      <app-form-area>
+        <div header-area-form>
+          <app-form-area-label [titleArea]="item.title" />
+        </div>
+        <div body-area-form *ngFor="let element of item.areaElements">
+          <div class="row g-3">
+            <div class="{{element.width}}">
+              <app-form-select></app-form-select>
+            </div>
+          </div>
+        </div>
+      </app-form-area>
+    </div>
+  </div>
+  <div class="footer">
+    <input type="submit" class="btn btn-primary btn-lg" value="Enviar" />
+  </div>
+</form>
