@@ -16,7 +16,7 @@ import { FormRadioComponent } from './form/forms-elements/form-radio.component';
 import { FormSelectComponent } from './form/forms-elements/form-select.component';
 import { FormCheckComponent } from './form/forms-elements/form-check.component';
 import { FormInputComponent } from './form/forms-elements/form-input.component';
-import { MeunovoComponent } from './meunovo/meunovo.component';
+
 
 @NgModule({
   declarations: [
@@ -29,8 +29,7 @@ import { MeunovoComponent } from './meunovo/meunovo.component';
     FormRadioComponent,
     FormSelectComponent,
     FormCheckComponent,
-    FormInputComponent,
-    MeunovoComponent
+    FormInputComponent
   ],
   imports: [
     BrowserModule,
