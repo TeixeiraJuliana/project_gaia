@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AppShoppingCartComponent } from './app-shopping-cart/app-shopping-cart.component';
 
 const routes: Routes = [
-  { path: "cart", component: AppShoppingCartComponent}
+  { path: "compras", component: AppShoppingCartComponent}
 ];
 
 @NgModule({

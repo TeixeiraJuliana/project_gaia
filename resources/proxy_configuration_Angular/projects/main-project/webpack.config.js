@@ -27,7 +27,7 @@ module.exports = {
   },
   plugins: [
     new ModuleFederationPlugin({
-      
+        //library: { type: "module" },
 
         // For remotes (please adjust)
         // name: "mainProject",
@@ -38,7 +38,7 @@ module.exports = {
 
         //For hosts (please adjust)
         remotes: {
-            "homeManager": "http://localhost:4300/remoteEntry.js",
+            "homeManager": "homeManager@http://localhost:4300/remoteEntry.js",
 
         },
 
