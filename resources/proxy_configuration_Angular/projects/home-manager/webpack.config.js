@@ -11,7 +11,8 @@ sharedMappings.register(
 module.exports = {
   output: {
     uniqueName: "homeManager",
-    publicPath: "auto"
+    publicPath: "auto", 
+    scriptType: "text/javascript"
   },
   optimization: {
     runtimeChunk: false
@@ -29,11 +30,11 @@ module.exports = {
         library: { type: "module" },
 
         // For remotes (please adjust)
-        // name: "homeManager",
-        // filename: "remoteEntry.js",
-        // exposes: {
-        //     './Component': './projects/home-manager/src/app/app.component.ts',
-        // },
+        name: "homeManager",
+        filename: "remoteEntry.js",
+        exposes: {
+            './ShoppingModule': './projects/home-manager/src/app/shopping/shopping.module.ts',
+        },
 
         // For hosts (please adjust)
         // remotes: {

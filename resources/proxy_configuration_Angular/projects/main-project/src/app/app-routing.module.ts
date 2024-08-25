@@ -1,7 +1,19 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { MainComponent } from './main/main.component';
+import { loadRemoteModule } from '@angular-architects/module-federation';
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: "cart", component: MainComponent},
+  { path: "compras" , 
+    loadChildren: () => 
+    loadRemoteModule({
+      remoteEntry: 'http://localhost:4300/remoteEntry.js', 
+      remoteName: 'homeManager',
+      exposedModule: './ShoppingModule'
+    }).then((m)=> m.ShoppingModule).catch(err => console.log(err))
+  }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
