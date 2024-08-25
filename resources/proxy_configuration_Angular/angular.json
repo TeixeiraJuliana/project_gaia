@@ -93,6 +93,97 @@
           }
         }
       }
+    },
+    "home-manager": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/home-manager",
+      "sourceRoot": "projects/home-manager/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/home-manager",
+            "index": "projects/home-manager/src/index.html",
+            "main": "projects/home-manager/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/home-manager/tsconfig.app.json",
+            "assets": [
+              "projects/home-manager/src/favicon.ico",
+              "projects/home-manager/src/assets"
+            ],
+            "styles": [
+              "projects/home-manager/src/styles.css"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "home-manager:build:production"
+            },
+            "development": {
+              "browserTarget": "home-manager:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "home-manager:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/home-manager/tsconfig.spec.json",
+            "assets": [
+              "projects/home-manager/src/favicon.ico",
+              "projects/home-manager/src/assets"
+            ],
+            "styles": [
+              "projects/home-manager/src/styles.css"
+            ],
+            "scripts": []
+          }
+        }
+      }
     }
   },
   "cli": {
