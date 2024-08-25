@@ -9,10 +9,10 @@ const routes: Routes = [
     loadChildren: () => 
     loadRemoteModule({
       remoteEntry: 'http://localhost:4300/remoteEntry.js', 
-      //remoteName: 'homeManager',
-      type: 'module',
+      remoteName: 'homeManager',
+      //type: 'module',
       exposedModule: './ShoppingModule'
-    }).then((m)=> m.ShoppingModule).catch(err => console.log(err))
+    }).then((m)=> m.ShoppingModule).catch(err => console.log('Erro no modulo', err))
   }
 ];
 
