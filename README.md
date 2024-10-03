@@ -1,66 +1,115 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Instalação projeto
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Backend
+### Pré requisitos:
 
-## About Laravel
+Possuir o docker instalado
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1.  Iniciar o container docker
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+a) remover containers
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+No diretório: qualquer
+Executar os comandos:
+docker kill $(docker ps -q)
+docker rm $(docker ps -a -q)
 
-## Learning Laravel
+b) iniciar container da api
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+No diretório: portal-colaborativo
+Executar o comando: docker-compose up -d --build
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+2.  Aceder ao container backend-app
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+No diretório: qualquer
+Executar o comando: docker exec -it backend-app bash
 
-## Laravel Sponsors
+3.  Realizar instalações necessárias dentro do container
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+No diretório: /home/source/main
+Executar o comando: 
 
-### Premium Partners
+a) composer install 
+b) cp .env.example .env
+c) php artisan key:generate
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+4.  Configurar database
+No diretório portal-colaborativo localize o ficheiro ".env" (o mesmo foi criado no passo 3.b)
 
-## Contributing
+a)  - substitua o seguinte conteúdo:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+        DB_CONNECTION=mysql
+        DB_HOST=127.0.0.1
+        DB_PORT=3306
+        DB_DATABASE=laravel
+        DB_USERNAME=root
+        DB_PASSWORD=
 
-## Code of Conduct
+    - por este conteúdo:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+        DB_CONNECTION=oracle
+        DB_HOST=192.168.80.41
+        DB_PORT=1521
+        DB_DATABASE=orcl
+        DB_USERNAME=crhonusjt
+        DB_PASSWORD=sutcatnoc
 
-## Security Vulnerabilities
+b) Teste a conexão com o database oracle
+    - Na imagem do backend-app (passo 2)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+    Executar os comandos: 
+    b.1) php artisan cache:clear
+    b.2) php artisan tinker
+    b.3) DB::connection()->getPdo();
 
-## License
+    - Caso obtenha o seguinte retorno a sua conexão oracle foi realizada com sucesso: 
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+    = Yajra\Pdo\Oci8 {#4820
+        inTransaction: false,
+        attributes: {
+        CASE: LOWER,
+        ERRMODE: EXCEPTION,
+        TIMEOUT: null,
+        PREFETCH: null,
+        AUTOCOMMIT: null,
+        PERSISTENT: null,
+        DRIVER_NAME: "oci8",
+        SERVER_INFO: null,
+        ORACLE_NULLS: NATURAL,
+        CLIENT_VERSION: null,
+        SERVER_VERSION: null,
+        STATEMENT_CLASS: null,
+        EMULATE_PREPARES: null,
+        CONNECTION_STATUS: null,
+        STRINGIFY_FETCHES: null,
+        DEFAULT_FETCH_MODE: null,
+        },
+    }
+
+5.  Sair do container
+
+No diretório: /home/source/main
+Executar o comando: exit
+
+### Observações: 
+1.  usar esse esquema até ser criado o específico para o projeto.
+2.  é possível que seja necessário alterar as permissões para a pasta do projeto:
+        No diretório: backend
+        Executar o comando: sudo chmod -R 777 portal-colaborativo/*
+3.  erro:
+    file_put_contents(/home/source/main/storage/framework/sessions/iwbACivRIM1v1duryyn8QYQDcGV9n4IuD3BjYCxy): Failed to open stream: Permission denied
+
+    Solução:  Na imagem do backend-app (passo 2)
+    chmod -R gu+w storage 
+    chmod -R guo+w storage 
+    php artisan cache:clear
+4. a api laravel estará disponível na porta 8000
+## Frontend 
+
+### Pré requisitos
+
+NodeJs com versão superior  a 14
+
+1. instalar a pasta nodeModules 
+        No diretório: frontend
+        Executar o comando: npm install
