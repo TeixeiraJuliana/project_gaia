@@ -16,9 +16,9 @@ services:
   backend-app:
     build:
       context: ./docker/php
-    container_name: gaia
+    container_name: backend_gaia
     volumes:
-      - ./gaia/:/home/source/main
+      - ./backend_gaia/:/home/source/main
     working_dir: /home/source/main
 
   nginx:
@@ -30,7 +30,7 @@ services:
     depends_on:
       - backend-app
     volumes:
-      - ./gaia/:/home/source/main
+      - ./backend_gaia/:/home/source/main
 
 volumes:
   mysql-volumes:
