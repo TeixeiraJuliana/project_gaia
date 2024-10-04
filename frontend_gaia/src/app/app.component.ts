@@ -9,7 +9,7 @@ import { Component, NgModule, OnInit } from '@angular/core';
 
 
 export class AppComponent implements OnInit {
-  title = 'frontend';
+  title = 'frontend_gaia';
 
   constructor(
     private appService: AppService

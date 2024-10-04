@@ -10,7 +10,7 @@ sharedMappings.register(
 
 module.exports = {
   output: {
-    uniqueName: "frontend",
+    uniqueName: "frontend_gaia",
     publicPath: "auto"
   },
   optimization: {
