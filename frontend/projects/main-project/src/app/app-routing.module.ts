@@ -13,6 +13,14 @@ const routes: Routes = [
       //type: 'module',
       exposedModule: './ShoppingModule'
     }).then((m)=> m.ShoppingModule).catch(err => console.log('Erro no modulo', err))
+  },
+  { path: "avaliacoes" , 
+    loadChildren: () => 
+    loadRemoteModule({
+      remoteEntry: 'http://localhost:4500/remoteEntry.js', 
+      remoteName: 'discernia',
+      exposedModule: './DiscerniaModule'
+    }).then((m)=> m.DiscerniaModule).catch(err => console.log('Erro no modulo', err))
   }
 ];
 

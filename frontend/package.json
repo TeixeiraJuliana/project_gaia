@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "concurrently \"ng serve main-project -o\" \"ng serve home-manager -o\"",
+    "start": "concurrently \"ng serve main-project -o\" \"ng serve home-manager -o\" \"ng serve discernia -o\"",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

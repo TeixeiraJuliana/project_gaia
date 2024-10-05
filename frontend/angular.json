@@ -204,98 +204,108 @@
 					}
 				}
 			}
-    },
-    "discernia": {
-      "projectType": "application",
-      "schematics": {},
-      "root": "projects/discernia",
-      "sourceRoot": "projects/discernia/src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular-devkit/build-angular:browser",
-          "options": {
-            "outputPath": "dist/discernia",
-            "index": "projects/discernia/src/index.html",
-            "main": "projects/discernia/src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
-            "tsConfig": "projects/discernia/tsconfig.app.json",
-            "assets": [
-              "projects/discernia/src/favicon.ico",
-              "projects/discernia/src/assets"
-            ],
-            "styles": [
-              "projects/discernia/src/styles.css"
-            ],
-            "scripts": []
-          },
-          "configurations": {
-            "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "buildOptimizer": false,
-              "optimization": false,
-              "vendorChunk": true,
-              "extractLicenses": false,
-              "sourceMap": true,
-              "namedChunks": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
-          "configurations": {
-            "production": {
-              "browserTarget": "discernia:build:production"
-            },
-            "development": {
-              "browserTarget": "discernia:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
-          "options": {
-            "browserTarget": "discernia:build"
-          }
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
-            "tsConfig": "projects/discernia/tsconfig.spec.json",
-            "assets": [
-              "projects/discernia/src/favicon.ico",
-              "projects/discernia/src/assets"
-            ],
-            "styles": [
-              "projects/discernia/src/styles.css"
-            ],
-            "scripts": []
-          }
-        }
-      }
-    }
+		},
+		"discernia": {
+			"projectType": "application",
+			"schematics": {},
+			"root": "projects/discernia",
+			"sourceRoot": "projects/discernia/src",
+			"prefix": "app",
+			"architect": {
+				"build": {
+					"builder": "ngx-build-plus:browser",
+					"options": {
+						"outputPath": "dist/discernia",
+						"index": "projects/discernia/src/index.html",
+						"main": "projects/discernia/src/main.ts",
+						"polyfills": [
+							"zone.js"
+						],
+						"tsConfig": "projects/discernia/tsconfig.app.json",
+						"assets": [
+							"projects/discernia/src/favicon.ico",
+							"projects/discernia/src/assets"
+						],
+						"styles": [
+							"projects/discernia/src/styles.css"
+						],
+						"scripts": [],
+						"extraWebpackConfig": "projects/discernia/webpack.config.js",
+						"commonChunk": false
+					},
+					"configurations": {
+						"production": {
+							"budgets": [
+								{
+									"type": "initial",
+									"maximumWarning": "500kb",
+									"maximumError": "1mb"
+								},
+								{
+									"type": "anyComponentStyle",
+									"maximumWarning": "2kb",
+									"maximumError": "4kb"
+								}
+							],
+							"outputHashing": "all",
+							"extraWebpackConfig": "projects/discernia/webpack.prod.config.js"
+						},
+						"development": {
+							"buildOptimizer": false,
+							"optimization": false,
+							"vendorChunk": true,
+							"extractLicenses": false,
+							"sourceMap": true,
+							"namedChunks": true
+						}
+					},
+					"defaultConfiguration": "production"
+				},
+				"serve": {
+					"builder": "ngx-build-plus:dev-server",
+					"configurations": {
+						"production": {
+							"browserTarget": "discernia:build:production",
+							"extraWebpackConfig": "projects/discernia/webpack.prod.config.js"
+						},
+						"development": {
+							"browserTarget": "discernia:build:development"
+						}
+					},
+					"defaultConfiguration": "development",
+					"options": {
+						"port": 4500,
+						"publicHost": "http://localhost:4500",
+						"extraWebpackConfig": "projects/discernia/webpack.config.js"
+					}
+				},
+				"extract-i18n": {
+					"builder": "ngx-build-plus:extract-i18n",
+					"options": {
+						"browserTarget": "discernia:build",
+						"extraWebpackConfig": "projects/discernia/webpack.config.js"
+					}
+				},
+				"test": {
+					"builder": "@angular-devkit/build-angular:karma",
+					"options": {
+						"polyfills": [
+							"zone.js",
+							"zone.js/testing"
+						],
+						"tsConfig": "projects/discernia/tsconfig.spec.json",
+						"assets": [
+							"projects/discernia/src/favicon.ico",
+							"projects/discernia/src/assets"
+						],
+						"styles": [
+							"projects/discernia/src/styles.css"
+						],
+						"scripts": []
+					}
+				}
+			}
+		}
 	},
 	"cli": {
 		"analytics": false
