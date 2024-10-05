@@ -11,17 +11,17 @@ const routes: Routes = [
       remoteEntry: 'http://localhost:4300/remoteEntry.js', 
       remoteName: 'homeManager',
       //type: 'module',
-      exposedModule: './ShoppingModule'
-    }).then((m)=> m.ShoppingModule).catch(err => console.log('Erro no modulo', err))
+      exposedModule: './HomeManagerModule'
+    }).then((m)=> m.HomeManagerModule).catch(err => console.log('Erro no modulo', err))
   },
-  { path: "avaliacoes" , 
-    loadChildren: () => 
-    loadRemoteModule({
-      remoteEntry: 'http://localhost:4500/remoteEntry.js', 
-      remoteName: 'discernia',
-      exposedModule: './DiscerniaModule'
-    }).then((m)=> m.DiscerniaModule).catch(err => console.log('Erro no modulo', err))
-  }
+  // { path: "avaliacoes" , 
+  //   loadChildren: () => 
+  //   loadRemoteModule({
+  //     remoteEntry: 'http://localhost:4500/remoteEntry.js', 
+  //     remoteName: 'discernia',
+  //     exposedModule: './DiscerniaModule'
+  //   }).then((m)=> m.DiscerniaModule).catch(err => console.log('Erro no modulo', err))
+  // }
 ];
 
 @NgModule({

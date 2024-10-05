@@ -2,9 +2,8 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  templateUrl: './home-manager.component.html',
 })
-export class AppComponent {
+export class HomeManagerComponent {
   title = 'home-manager';
 }
