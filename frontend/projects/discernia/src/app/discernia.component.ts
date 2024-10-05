@@ -2,9 +2,8 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  templateUrl: './discernia.component.html'
 })
-export class AppComponent {
+export class DiscerniaComponent {
   title = 'discernia';
 }
