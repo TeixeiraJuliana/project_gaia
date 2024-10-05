@@ -10,7 +10,7 @@ sharedMappings.register(
 
 module.exports = {
   output: {
-    uniqueName: "frontendGaia",
+    uniqueName: "frontend",
     publicPath: "auto"
   },
   optimization: {
@@ -29,7 +29,7 @@ module.exports = {
         library: { type: "module" },
 
         // For remotes (please adjust)
-        // name: "frontendGaia",
+        // name: "frontend",
         // filename: "remoteEntry.js",
         // exposes: {
         //     './Component': './/src/app/app.component.ts',
@@ -37,7 +37,8 @@ module.exports = {
 
         // For hosts (please adjust)
         // remotes: {
-        //     "discernia": "http://localhost:4200/remoteEntry.js",
+        //     "homeManager": "http://localhost:4200/remoteEntry.js",
+        //     "mainProject": "http://localhost:4300/remoteEntry.js",
 
         // },
 
