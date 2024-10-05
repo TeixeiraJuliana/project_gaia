@@ -39,7 +39,7 @@ module.exports = {
         //For hosts (please adjust)
         remotes: {
             "homeManager": "homeManager@http://localhost:4300/remoteEntry.js",
-            //"discernia": "discernia@http://localhost:4500/remoteEntry.js",
+            "discernia": "discernia@http://localhost:4500/remoteEntry.js",
         },
 
         shared: share({

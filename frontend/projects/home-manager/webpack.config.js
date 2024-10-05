@@ -33,7 +33,7 @@ module.exports = {
         name: "homeManager",
         filename: "remoteEntry.js",
         exposes: {
-            './ShoppingModule': './projects/home-manager/src/app/shopping/shopping.module.ts',
+            './HomeManagerModule': './projects/home-manager/src/app/home-manager.module.ts',
         },
 
         // For hosts (please adjust)

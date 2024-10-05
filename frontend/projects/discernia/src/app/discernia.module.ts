@@ -4,17 +4,17 @@ import { BrowserModule } from '@angular/platform-browser';
 import { DiscerniaRoutingModule  } from './discernia-routing.module';
 import { DiscerniaComponent } from './discernia.component';
 import { RouterModule } from '@angular/router';
+import { AssessmentComponent } from './assessment/assessment.component';
 
 
 @NgModule({
   declarations: [
-    DiscerniaComponent
   ],
   imports: [
     BrowserModule,
     DiscerniaRoutingModule,
     RouterModule.forChild([
-      {path: '' , component: DiscerniaComponent}
+      {path: '' , component: AssessmentComponent}
     ])
     
   ],
