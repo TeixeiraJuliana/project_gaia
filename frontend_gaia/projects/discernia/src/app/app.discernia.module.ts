@@ -1,12 +1,12 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
+import { AppRoutingModule } from './app-discernia-routing.module';
+import { DiscerniaComponent } from './app.discernia.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    DiscerniaComponent
   ],
   imports: [
     BrowserModule,
@@ -15,6 +15,6 @@ import { AppComponent } from './app.component';
   providers: [
     provideClientHydration()
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [DiscerniaComponent]
 })
-export class AppModule { }
+export class DiscerniaModule { }

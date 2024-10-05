@@ -1,1 +1,1 @@
-export { AppServerModule as default } from './app/app.module.server';
+export { DiscerniaServerModule  as default } from './app/app.discernia.module.server';
