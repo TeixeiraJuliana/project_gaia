@@ -1,10 +1,11 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { NoPreloading, RouterModule, Routes } from '@angular/router';
 import { MainComponent } from './main/main.component';
 import { loadRemoteModule } from '@angular-architects/module-federation';
+import { AuthGuard } from 'src/init/auth.guard';
 
 const routes: Routes = [
-  { path: "home", component: MainComponent},
+  { path: "", component: MainComponent, canActivate: [AuthGuard] },
   { path: "compras" , 
     loadChildren: () => 
     loadRemoteModule({
@@ -24,7 +25,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, {enableTracing: false, preloadingStrategy: NoPreloading})],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }
