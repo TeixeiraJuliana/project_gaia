@@ -1,1 +1,13 @@
-<h1>Projeto root</h1>
+
+
+<div><h1>header</h1></div>
+<button (click)="logout()">sair</button>
+<div>
+    <h1>body</h1>
+    <button routerLink="">Home</button>
+<button routerLink="compras">Compras</button>
+<button routerLink="avaliacoes">avaliacoes</button>
+
+    <router-outlet></router-outlet>
+</div>
+<div><h1>footer</h1></div>
